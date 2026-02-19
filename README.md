@@ -16,20 +16,10 @@ An iTerm2 script that displays a gaming-themed Discord Rich Presence while you'r
 - macOS
 - [iTerm2](https://iterm2.com/) (with Python API runtime installed)
 - [Discord](https://discord.com/download) desktop app (running)
-- A Discord Application for the Rich Presence client ID
 
 ## Setup
 
-### 1. Create a Discord Application
-
-1. Go to the [Discord Developer Portal](https://discord.com/developers/applications)
-2. Click **New Application**
-3. Name it whatever you want to appear as the activity title (e.g. "Terminal Quest")
-4. Copy the **Application ID** from the General Information page
-
-![Application ID](.github/application-id.png)
-
-### 2. Install the iTerm2 Python Runtime
+### 1. Install the iTerm2 Python Runtime
 
 If you haven't already, enable the Python API:
 
@@ -37,7 +27,7 @@ If you haven't already, enable the Python API:
 2. Go to **Scripts > Manage > Install Python Runtime**
 3. Wait for the installation to complete
 
-### 3. Install the Script
+### 2. Install the Script
 
 Clone or copy the `discord_presence/` folder into iTerm2's AutoLaunch directory:
 
@@ -57,7 +47,7 @@ The expected directory structure:
     setup.cfg
 ```
 
-### 4. Install Dependencies
+### 3. Install Dependencies
 
 Open iTerm2 and go to **Scripts > Manage > discord_presence > Dependencies** to install `pypresence`. Alternatively, install it directly into the script's environment:
 
@@ -65,22 +55,28 @@ Open iTerm2 and go to **Scripts > Manage > discord_presence > Dependencies** to 
 ~/Library/Application\ Support/iTerm2/Scripts/AutoLaunch/discord_presence/iterm2env/versions/*/bin/pip3 install pypresence
 ```
 
-### 5. Set Your Client ID
-
-> [!INFO]
-> This step is optional. The script ships with a default `CLIENT_ID` that works out of the box using the author's Discord Application. You can skip this step if you don't need your own.
-
-Edit `config.py` and replace the `CLIENT_ID` value with your Application ID from step 1:
-
-```python
-CLIENT_ID = "your_application_id_here"
-```
-
-### 6. Run It
+### 4. Run It
 
 Either:
 - Restart iTerm2 (it will auto-launch from `AutoLaunch/`)
 - Or go to **Scripts > discord_presence** to start it manually
+
+### 5. (Optional) Use Your Own Discord Application
+
+By default the script uses the author's Discord Application ID, which works out of the box. If you want to customize the activity title shown on Discord (e.g. "Terminal Quest" instead of "Coding..."), create your own:
+
+1. Go to the [Discord Developer Portal](https://discord.com/developers/applications)
+2. Click **New Application**
+3. Name it whatever you want to appear as the activity title
+4. Copy the **Application ID** from the General Information page
+
+![Application ID](.github/application-id.png)
+
+5. Edit `config.py` and replace the `CLIENT_ID` value:
+
+```python
+CLIENT_ID = "your_application_id_here"
+```
 
 ## Configuration
 
