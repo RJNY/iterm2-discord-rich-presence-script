@@ -2,6 +2,8 @@
 
 An iTerm2 script that displays a gaming-themed Discord Rich Presence while you're using the terminal. Shows randomized RPG-style activity messages that rotate periodically.
 
+![Demo](.github/demo.png)
+
 ## What It Does
 
 - Sets a Discord Rich Presence when iTerm2 is in the foreground
@@ -24,6 +26,8 @@ An iTerm2 script that displays a gaming-themed Discord Rich Presence while you'r
 2. Click **New Application**
 3. Name it whatever you want to appear as the activity title (e.g. "Terminal Quest")
 4. Copy the **Application ID** from the General Information page
+
+![Application ID](.github/application-id.png)
 
 ### 2. Install the iTerm2 Python Runtime
 
