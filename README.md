@@ -63,6 +63,9 @@ Open iTerm2 and go to **Scripts > Manage > discord_presence > Dependencies** to 
 
 ### 5. Set Your Client ID
 
+> [!INFO]
+> This step is optional. The script ships with a default `CLIENT_ID` that works out of the box using the author's Discord Application. You can skip this step if you don't need your own.
+
 Edit `config.py` and replace the `CLIENT_ID` value with your Application ID from step 1:
 
 ```python
