@@ -47,6 +47,7 @@ The expected directory structure:
 ~/Library/Application Support/iTerm2/Scripts/AutoLaunch/
   discord_presence/
     discord_presence/
+      config.py
       discord_presence.py
     iterm2env/
     setup.cfg
@@ -62,7 +63,7 @@ Open iTerm2 and go to **Scripts > Manage > discord_presence > Dependencies** to 
 
 ### 5. Set Your Client ID
 
-Edit `discord_presence.py` and replace the `CLIENT_ID` value with your Application ID from step 1:
+Edit `config.py` and replace the `CLIENT_ID` value with your Application ID from step 1:
 
 ```python
 CLIENT_ID = "your_application_id_here"
@@ -76,18 +77,18 @@ Either:
 
 ## Configuration
 
-All configuration is at the top of `discord_presence.py`:
+All configuration lives in `config.py`:
 
 | Variable | Default | Description |
 |---|---|---|
 | `CLIENT_ID` | - | Your Discord Application ID |
 | `BACKGROUND_TIMEOUT_SECS` | `600` | Seconds before clearing presence when iTerm2 is backgrounded |
-| `ACTIVITY_ROTATE_SECS` | `300` | Seconds between random activity rotations |
-| `ACTIVITIES` | (list) | Pool of activity messages to randomly display |
+| `STATUS_ROTATE_SECS` | `300` | Seconds between random status rotations |
+| `STATUS_MESSAGES` | (list) | Pool of status messages to randomly display |
 
-## Customizing Activities
+## Customizing Status Messages
 
-Edit the `ACTIVITIES` list to add your own messages. Each entry shows as the subtitle under your Discord activity. Keep them under 128 characters.
+Edit the `STATUS_MESSAGES` list in `config.py` to add your own messages. Each entry shows as the subtitle under your Discord activity. Keep them under 128 characters.
 
 ## Troubleshooting
 

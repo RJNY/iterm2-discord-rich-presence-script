@@ -2,7 +2,7 @@
 
 Shows a randomized gaming-themed status on Discord while iTerm2 is in the
 foreground. Clears after a configurable timeout when backgrounded. Rotates
-the activity message periodically to keep things fresh.
+the status message periodically to keep things fresh.
 
 Requires: pypresence, iterm2
 """
@@ -15,52 +15,12 @@ import time
 import iterm2
 from pypresence import AioPresence
 
-# ---------------------------------------------------------------------------
-# Configuration
-# ---------------------------------------------------------------------------
-
-CLIENT_ID = "1474082120723857480"
-
-# How long iTerm2 can stay in the background before presence is cleared.
-BACKGROUND_TIMEOUT_SECS = 600  # 10 minutes
-
-# How often the activity message rotates while presence is active.
-ACTIVITY_ROTATE_SECS = 300  # 5 minutes
-
-ACTIVITIES = [
-    "Crafting: documentation",
-    "Slaying a legacy monolith",
-    "Clearing the technical debt dungeon",
-    "Boss fight: Merge conflict",
-    "Farming semi-colons",
-    "Casting: git push --force",
-    "Tanking the pull request comments",
-    "Aggroing the compiler",
-    "Hunting for memory leaks",
-    "Exploring the kernel space",
-    "Looting the stack trace",
-    "Navigating the callback hell",
-    "Min-maxing the build script",
-    "Searching for the missing bracket",
-    "Crafting a regex string",
-    "Diving into the binary sea",
-    "Traveling through the PATH",
-    "Resting at a breakpoint",
-    "Scouting the source code",
-    "Escort Mission: production release",
-    "Leveling up my bash skills",
-    "Casting a shell script",
-    "Enchanting the config file",
-    "Brewing a batch script",
-    "Equipping a new framework",
-    "Parsing the mana pool",
-    "Summoning a child process",
-    "Channeling: Async await",
-    "Upgrading the compiler version",
-    "Transmuting code into bugs",
-    "Stuck in a logic trap",
-    "OOM Error! Out of Mana",
-]
+from config import (
+    CLIENT_ID,
+    BACKGROUND_TIMEOUT_SECS,
+    STATUS_ROTATE_SECS,
+    STATUS_MESSAGES,
+)
 
 
 # ---------------------------------------------------------------------------
@@ -69,10 +29,10 @@ ACTIVITIES = [
 
 
 async def set_presence(rpc, start_time):
-    """Pick a random activity and push it to Discord."""
-    activity = random.choice(ACTIVITIES)
-    await rpc.update(state=activity, start=start_time)
-    return activity
+    """Pick a random status message and push it to Discord."""
+    message = random.choice(STATUS_MESSAGES)
+    await rpc.update(state=message, start=start_time)
+    return message
 
 
 async def clear_presence(rpc):
@@ -120,13 +80,13 @@ async def delayed_clear(rpc, state):
     state.clear_task = None
 
 
-async def rotate_activity(rpc, state):
-    """Periodically swap the activity message while presence is active."""
+async def rotate_status(rpc, state):
+    """Periodically swap the status message while presence is active."""
     while True:
-        await asyncio.sleep(ACTIVITY_ROTATE_SECS)
+        await asyncio.sleep(STATUS_ROTATE_SECS)
         if state.active:
-            activity = await set_presence(rpc, state.start_time)
-            print(f"Rotated activity: {activity}")
+            message = await set_presence(rpc, state.start_time)
+            print(f"Rotated status: {message}")
 
 
 # ---------------------------------------------------------------------------
@@ -167,9 +127,9 @@ async def handle_focus_change(rpc, state, update):
 
         if not state.active:
             state.start_time = time.time()
-            activity = await set_presence(rpc, state.start_time)
+            message = await set_presence(rpc, state.start_time)
             state.active = True
-            print(f"iTerm2 is focused: {activity}")
+            print(f"iTerm2 is focused: {message}")
     else:
         if state.active and not state.has_pending_clear():
             print("iTerm2 lost focus: Will hide if not refocused")
@@ -197,10 +157,10 @@ async def main(connection):
     state.start_time = time.time()
     state.active = True
 
-    activity = await set_presence(rpc, state.start_time)
-    print(f"Script started: {activity}")
+    message = await set_presence(rpc, state.start_time)
+    print(f"Script started: {message}")
 
-    state.rotate_task = asyncio.ensure_future(rotate_activity(rpc, state))
+    state.rotate_task = asyncio.ensure_future(rotate_status(rpc, state))
 
     try:
         async with iterm2.FocusMonitor(connection) as monitor:
